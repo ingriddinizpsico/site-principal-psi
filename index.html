@@ -151,6 +151,8 @@
   }
   .hero-texto .sub{font-size:1.15rem; color:var(--rosa); margin-bottom:22px; font-weight:400; max-width:520px;}
   .hero-texto p{font-size:1rem; line-height:1.7; color:#e9dfd7; max-width:520px; margin-bottom:30px;}
+  .hero-info{list-style:none; display:flex; flex-wrap:wrap; gap:8px 10px; margin:24px 0 0; padding:0;}
+  .hero-info li{font-size:.85rem; color:#f3e6d8; border:1px solid rgba(255,255,255,.25); border-radius:999px; padding:6px 14px;}
   .hero-ctas{display:flex; gap:16px; flex-wrap:wrap; align-items:center;}
   .hero-nota{font-size:.85rem; color:var(--rosa); margin-top:18px;}
 
@@ -295,6 +297,7 @@
     .hero{grid-template-columns:1fr; gap:32px; padding-bottom:0; text-align:center;}
     .hero-texto p, .hero-texto .sub{margin-left:auto; margin-right:auto;}
     .hero-ctas{justify-content:center;}
+    .hero-info{justify-content:center;}
     .blob-frame{margin:0 auto; max-width:300px;}
 
     .psicologa-content{grid-template-columns:1fr; text-align:center;}
@@ -306,7 +309,43 @@
 
     .contato-ctas{flex-direction:column; align-items:center;}
   }
+
+  /* Aviso de cookies */
+  .cookie-aviso{position:fixed; left:16px; right:16px; bottom:16px; max-width:520px; z-index:1200; background:#fff; color:#4a342c; border-radius:14px; padding:16px 18px; box-shadow:0 10px 34px rgba(0,0,0,.28); font-size:.88rem; line-height:1.5;}
+  .cookie-aviso[hidden]{display:none;}
+  .cookie-botoes{display:flex; gap:10px; margin-top:12px;}
+  .cookie-botoes button{flex:1; font:inherit; font-weight:600; padding:10px 14px; border-radius:999px; cursor:pointer; border:1px solid #4a1622; background:#fff; color:#4a1622;}
+  .cookie-aviso:not([hidden]) ~ .whatsapp-btn{bottom:190px;}
+  .link-cookies{background:none; border:0; font:inherit; color:inherit; text-decoration:underline; cursor:pointer; padding:0;}
+  @media (max-width:600px){
+    #inicio{padding-top:40px;}
+    .hero-texto h1{font-size:2rem;}
+    .hero-texto p{margin-bottom:20px; line-height:1.55;}
+    .hero-texto .sub{margin-bottom:12px; line-height:1.45;}
+    .cookie-aviso{left:10px; right:10px; bottom:10px; padding:12px 14px; font-size:.8rem; line-height:1.4;}
+    .cookie-botoes{margin-top:8px;}
+    .cookie-botoes button{padding:8px 12px;}
+    .cookie-aviso:not([hidden]) ~ .whatsapp-btn{bottom:136px;}
+  }
 </style>
+
+<!-- Medição do Google Ads: só ativa cookies se a pessoa aceitar; sem anúncios personalizados -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  var cookieEscolha = null;
+  try { cookieEscolha = localStorage.getItem('cookies-medicao'); } catch(e) {}
+  gtag('consent', 'default', {
+    ad_storage: cookieEscolha === 'sim' ? 'granted' : 'denied',
+    ad_user_data: cookieEscolha === 'sim' ? 'granted' : 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied'
+  });
+  gtag('set', 'allow_ad_personalization_signals', false);
+  gtag('js', new Date());
+  gtag('config', 'AW-16559009368');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-16559009368"></script>
 </head>
 <body>
 
@@ -347,17 +386,22 @@
       <div class="hero-texto">
         <div class="eyebrow">Psicoterapia online · Abordagem psicanalítica</div>
         <h1>Um espaço para olhar para si com mais delicadeza</h1>
-        <p class="sub">Um passo de cada vez, no seu tempo.</p>
-        <p>Ofereço atendimento online, para que você possa buscar apoio no conforto e na privacidade da sua própria casa, com escuta acolhedora e ética.</p>
+        <p class="sub">Psicoterapia online para mulheres e pessoas LGBTQIA+.</p>
+        <p>Um passo de cada vez, no seu tempo, no conforto e na privacidade da sua própria casa, com escuta acolhedora e ética.</p>
         <div class="hero-ctas">
           <a href="https://wa.me/message/ZFQ3PUFNDBL7M1" class="btn" target="_blank">Agende sua sessão</a>
-          <a href="#entrevista" class="btn-ghost">Entrevista gratuita</a>
+          <a href="#entrevista" class="btn-ghost">Entrevista inicial</a>
         </div>
+        <ul class="hero-info">
+          <li>Atendimento particular</li>
+          <li>Sessões de 50 minutos</li>
+          <li>Recibo para reembolso</li>
+        </ul>
         <p class="hero-nota">Se você chegou até aqui, já deu o primeiro passo.</p>
       </div>
       <div class="hero-media">
         <div class="blob-frame">
-          <img src="hero-ingrid.png" alt="Retrato de Ingrid Diniz, psicóloga clínica">
+          <img src="hero-ingrid.webp" width="900" height="900" alt="Retrato de Ingrid Diniz, psicóloga clínica">
         </div>
       </div>
     </div>
@@ -399,7 +443,7 @@
       <h2 style="margin-bottom:36px;">Ingrid Diniz</h2>
       <div class="psicologa-content">
         <div class="blob-frame">
-          <img src="https://www.ingriddinizpsico.com.br/psi.png" alt="Foto da psicóloga Ingrid Diniz">
+          <img src="psi.webp" width="900" height="900" loading="lazy" alt="Foto da psicóloga Ingrid Diniz">
         </div>
         <div>
           <p>Olá, muito prazer! Sou psicóloga clínica com abordagem psicanalítica. Meu trabalho é voltado ao acolhimento de mulheres e pessoas da comunidade LGBTQIA+ que desejam olhar para suas emoções com mais delicadeza e profundidade.</p>
@@ -415,10 +459,10 @@
   <!-- ENTREVISTA -->
   <section id="entrevista">
     <div class="eyebrow">Primeiro contato</div>
-    <h2>Entrevista preliminar gratuita</h2>
-    <p>Entendo que buscar apoio psicológico pode ser um passo significativo. Por isso, ofereço uma entrevista preliminar gratuita, um momento para eu entender suas necessidades e para conversarmos sobre valores, dias e horários de atendimento.</p>
+    <h2>Entrevista inicial</h2>
+    <p>Entendo que buscar apoio psicológico pode ser um passo significativo. Por isso, começamos por uma entrevista inicial, um momento para eu entender suas necessidades e para conversarmos sobre valores, dias e horários de atendimento.</p>
     <p>Um espaço aberto para perguntas e para você expressar qualquer preocupação que tenha.</p>
-    <a href="https://wa.me/message/ZFQ3PUFNDBL7M1" class="btn" target="_blank">Marcar entrevista gratuita</a>
+    <a href="https://wa.me/message/ZFQ3PUFNDBL7M1" class="btn" target="_blank">Marcar entrevista inicial</a>
   </section>
 
   <!-- DEPOIMENTOS / AVALIAÇÕES GOOGLE -->
@@ -445,12 +489,20 @@
       <div class="faq-answer">De acordo com as diretrizes do CRP, não divulgamos os valores das sessões no site. Entre em contato comigo para mais detalhes.</div>
     </div>
     <div class="faq-item">
+      <div class="faq-question">Quanto tempo dura a sessão?</div>
+      <div class="faq-answer">Cada sessão dura 50 minutos.</div>
+    </div>
+    <div class="faq-item">
       <div class="faq-question">Qual plataforma é usada?</div>
       <div class="faq-answer">Utilizamos o Google Meet, plataforma segura e fácil de usar.</div>
     </div>
     <div class="faq-item">
       <div class="faq-question">Você aceita convênios?</div>
-      <div class="faq-answer">Não, Atualmente os atendimentos são particulares. O pagamento pode ser realizado via Pix ou cartão de crédito, com acréscimo da taxa da maquininha..</div>
+      <div class="faq-answer">Não. Atualmente os atendimentos são particulares. O pagamento pode ser realizado via Pix ou cartão de crédito, com acréscimo da taxa da maquininha.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Posso pedir reembolso ao meu plano de saúde?</div>
+      <div class="faq-answer">Emito recibo das sessões, que você pode apresentar ao seu plano. As regras e os valores de reembolso variam, por isso consulte o seu plano antes de começar.</div>
     </div>
     <div class="faq-item">
       <div class="faq-question">O que é preciso para começar?</div>
@@ -475,8 +527,16 @@
 
 <footer>
   <p>&copy; 2026 Ingrid Diniz · Todos os direitos reservados</p>
-  <p><a href="https://www.instagram.com/ingriddiniz.psico" target="_blank">Instagram</a> · <a href="https://wa.me/message/ZFQ3PUFNDBL7M1" target="_blank">WhatsApp</a></p>
+  <p><a href="https://www.instagram.com/ingriddiniz.psico" target="_blank">Instagram</a> · <a href="https://wa.me/message/ZFQ3PUFNDBL7M1" target="_blank">WhatsApp</a> · <button type="button" class="link-cookies" id="rever-cookies">Cookies</button></p>
 </footer>
+
+<div class="cookie-aviso" id="cookie-aviso" role="region" aria-label="Aviso de cookies" hidden>
+  Posso usar cookies do Google para saber se você veio de um anúncio e clicou no WhatsApp? Suas mensagens não são registradas.
+  <div class="cookie-botoes">
+    <button type="button" data-cookies="nao">Recusar</button>
+    <button type="button" data-cookies="sim">Aceitar</button>
+  </div>
+</div>
 
 <a href="https://wa.me/5511954809903" target="_blank" class="whatsapp-btn" aria-label="Chamar no WhatsApp">
   <svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24" width="26" height="26">
@@ -522,6 +582,30 @@
       document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
       document.querySelectorAll('.faq-question').forEach(qq => qq.classList.remove('open'));
       if(!isOpen){ answer.style.display = 'block'; q.classList.add('open'); }
+    });
+  });
+
+  // Aviso de cookies
+  const cookieAviso = document.getElementById('cookie-aviso');
+  if (cookieEscolha !== 'sim' && cookieEscolha !== 'nao') cookieAviso.hidden = false;
+  cookieAviso.querySelectorAll('button').forEach(b => {
+    b.addEventListener('click', () => {
+      const v = b.dataset.cookies;
+      try { localStorage.setItem('cookies-medicao', v); } catch(e) {}
+      const estado = v === 'sim' ? 'granted' : 'denied';
+      gtag('consent', 'update', { ad_storage: estado, ad_user_data: estado });
+      cookieAviso.hidden = true;
+    });
+  });
+  document.getElementById('rever-cookies').addEventListener('click', () => { cookieAviso.hidden = false; });
+
+  // Conta um contato por visita quando alguém clica no WhatsApp
+  let contatoContado = false;
+  document.querySelectorAll('a[href*="wa.me"]').forEach(a => {
+    a.addEventListener('click', () => {
+      if (contatoContado) return;
+      contatoContado = true;
+      gtag('event', 'conversion', { send_to: 'AW-16559009368/qe59CLbbvIIbENjc-dc9' });
     });
   });
 
