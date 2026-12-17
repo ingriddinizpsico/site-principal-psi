@@ -327,6 +327,13 @@
     .cookie-botoes button{padding:8px 12px;}
     .cookie-aviso:not([hidden]) ~ .whatsapp-btn{bottom:136px;}
   }
+
+  /* Links dos anúncios: a seção para logo abaixo do menu */
+  #atuacao, #psicologa, #entrevista, #depoimentos, #perguntas, #contato{scroll-margin-top:20px;}
+  #por-que-terapia{scroll-margin-top:100px;}
+  #contato{min-height:calc(100vh - 70px); min-height:calc(100svh - 70px); display:flex; flex-direction:column; align-items:center; justify-content:center; padding-top:90px; padding-bottom:60px;}
+  #contato .contato-ctas{margin:8px 0 28px;}
+  #contato .btn-whatsapp{border-bottom:0; font-size:1.1rem; padding:18px 36px;}
 </style>
 
 <!-- Medição do Google Ads: só ativa cookies se a pessoa aceitar; sem anúncios personalizados -->
@@ -431,7 +438,7 @@
       <p class="atuacao-answer-placeholder">Toque em um tema acima para saber mais.</p>
     </div>
     <div class="porque">
-      <h3>Por que fazer<br>psicoterapia?</h3>
+      <h3 id="por-que-terapia">Por que fazer<br>psicoterapia?</h3>
       <p>A psicoterapia é um processo de autoconhecimento e transformação. Ela permite que você explore seus sentimentos, pensamentos e comportamentos de maneira segura, ajudando a entender melhor a si mesma e a lidar com as próprias questões.</p>
     </div>
   </section>
@@ -472,7 +479,7 @@
       <h2 style="margin-bottom:44px;">Quem já caminhou comigo</h2>
       <div class="reviews-widget">
         <div id="JFWebsiteWidget-01a01189f5287000812359cee2483b931ee2"></div>
-        <script src="https://www.jotform.com/website-widgets/embed/01a01189f5287000812359cee2483b931ee2"></script>
+        <script async src="https://www.jotform.com/website-widgets/embed/01a01189f5287000812359cee2483b931ee2"></script>
       </div>
     </div>
     <div class="wave" aria-hidden="true">
@@ -515,11 +522,11 @@
     <div class="wrap-dark" id="contato">
       <div class="eyebrow">Contato</div>
       <h2 style="margin-bottom:20px;">Vamos conversar</h2>
-      <p>WhatsApp: <a href="https://wa.me/message/ZFQ3PUFNDBL7M1" target="_blank">11 95480-9903</a></p>
-      <p>Instagram: <a href="https://www.instagram.com/ingriddiniz.psico" target="_blank">@ingriddiniz.psico</a></p>
       <div class="contato-ctas">
         <a href="https://wa.me/message/ZFQ3PUFNDBL7M1" class="btn btn-whatsapp" target="_blank">Agendar pelo WhatsApp</a>
       </div>
+      <p>WhatsApp: <a href="https://wa.me/message/ZFQ3PUFNDBL7M1" target="_blank">11 95480-9903</a></p>
+      <p>Instagram: <a href="https://www.instagram.com/ingriddiniz.psico" target="_blank">@ingriddiniz.psico</a></p>
     </div>
   </div>
 
@@ -619,6 +626,21 @@
   menuToggle.addEventListener('keydown', e => {
     if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); menuToggle.click(); }
   });
+
+  // Links dos anúncios (#perguntas, #contato...): vai direto à seção e a mantém
+  // no lugar enquanto o resto da página carrega, até a pessoa mexer na tela
+  (function(){
+    const alvo = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (!alvo) return;
+    let ativo = true;
+    const irAoAlvo = () => { if (ativo) alvo.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+    const parar = () => { ativo = false; };
+    ['wheel','touchstart','pointerdown','keydown'].forEach(ev => window.addEventListener(ev, parar, { passive: true, once: true }));
+    irAoAlvo();
+    window.addEventListener('load', irAoAlvo);
+    if (window.ResizeObserver) new ResizeObserver(irAoAlvo).observe(document.body);
+    setTimeout(parar, 8000);
+  })();
 
   // Scroll spy
   const sections = document.querySelectorAll('main section[id], main > div[id], main > div > div[id]');
